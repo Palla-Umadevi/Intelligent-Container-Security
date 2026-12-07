@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Findings | ContainerGuard{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">SECURITY INTELLIGENCE</span>
+        <h1 id="findingsTitle">Security Findings</h1>
+        <p id="findingsSubtitle">Search, sort and investigate identified security issues.</p>
+    </div>
+    <div class="heading-actions">
+        <a id="backToHistory" href="/history" class="secondary-button" style="display:none"><i class="bi bi-arrow-left"></i> Scan History</a>
+        <a href="/scan" class="primary-button"><i class="bi bi-plus-lg"></i> New Scan</a>
+    </div>
+</div>
+<div id="scanReportActions" class="report-actions" style="display:none">
+    <span><i class="bi bi-file-earmark-bar-graph"></i> Export this scan</span>
+    <a id="pdfReport" class="report-link" href="#">PDF</a>
+    <a id="csvReport" class="report-link" href="#">CSV</a>
+    <a id="jsonReport" class="report-link" href="#">JSON</a>
+</div>
+<section class="content-panel">
+    <div class="panel-heading">
+        <div><h2>Finding Records</h2><p>Search all finding fields and sort the results.</p></div>
+        <span id="findingCount" class="count-pill">Loading…</span>
+    </div>
+    <div class="filter-grid">
+        <div class="search-wrap">
+            <label for="findingSearch">Search findings</label>
+            <div class="input-icon"><i class="bi bi-search"></i><input type="search" id="findingSearch" class="form-control" placeholder="Search CVE, package, target, description or remediation…"></div>
+        </div>
+        <div>
+            <label for="sortBy">Sort records</label>
+            <select id="sortBy" class="form-select">
+                <option value="risk_desc">Risk score: Highest first</option>
+                <option value="risk_asc">Risk score: Lowest first</option>
+                <option value="name">Finding name: A to Z</option>
+                <option value="newest">Newest findings</option>
+            </select>
+        </div>
+    </div>
+    <div id="findingsEmpty" class="empty-state" style="display:none"><i class="bi bi-search"></i><h3>No findings found</h3><p>Try a different search or run a new assessment.</p></div>
+    <div id="findingsContent">
+        <div class="table-responsive">
+            <table class="table findings-table">
+                <thead><tr><th>Finding</th><th>Target</th><th>Risk Score</th><th>Risk Level</th><th>Recommended Remediation</th></tr></thead>
+                <tbody id="findingsTableBody"><tr><td colspan="5" class="text-center">Loading findings…</td></tr></tbody>
+            </table>
+        </div>
+        <div class="pagination-container">
+            <button id="previousPage" class="secondary-button"><i class="bi bi-chevron-left"></i> Previous</button>
+            <span id="pageInfo">Page 1</span>
+            <button id="nextPage" class="secondary-button">Next <i class="bi bi-chevron-right"></i></button>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/findings.js') }}"></script>{% endblock %}

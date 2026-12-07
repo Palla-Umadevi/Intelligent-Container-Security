@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | ContainerGuard{% endblock %}
+{% block extra_head %}<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><span class="eyebrow">SECURITY OVERVIEW</span><h1>Security Dashboard</h1><p>Monitor container vulnerability assessments and risk posture.</p></div>
+    <a href="/scan" class="primary-button"><i class="bi bi-plus-lg"></i> Start New Scan</a>
+</div>
+<div class="stats-grid">
+    <article class="stat-card"><div class="stat-icon blue"><i class="bi bi-layers"></i></div><span>Total Scans</span><strong id="totalScans">—</strong><small>All recorded assessments</small></article>
+    <article class="stat-card"><div class="stat-icon violet"><i class="bi bi-bug"></i></div><span>Total Findings</span><strong id="totalFindings">—</strong><small>Detected security issues</small></article>
+    <article class="stat-card"><div class="stat-icon red"><i class="bi bi-shield-exclamation"></i></div><span>Critical Risks</span><strong id="criticalCount">—</strong><small>Highest-priority findings</small></article>
+    <article class="stat-card"><div class="stat-icon amber"><i class="bi bi-exclamation-triangle"></i></div><span>High Risks</span><strong id="highCount">—</strong><small>Require timely attention</small></article>
+</div>
+<div class="dashboard-grid">
+    <section class="content-panel"><div class="panel-heading"><div><h2>Risk Distribution</h2><p>Current assessed finding levels</p></div></div><div class="chart-container"><canvas id="riskChart"></canvas></div></section>
+    <section class="content-panel"><div class="panel-heading"><div><h2>Scan Activity</h2><p>Assessments grouped by date</p></div></div><div class="chart-container"><canvas id="trendChart"></canvas></div></section>
+</div>
+<section class="content-panel mt-4">
+    <div class="panel-heading"><div><h2>Recent Scans</h2><p>Quick access to the latest assessment logs</p></div><a class="text-link" href="/history">View all scans <i class="bi bi-arrow-right"></i></a></div>
+    <div class="table-responsive"><table class="table"><thead><tr><th>Scan</th><th>Target</th><th>Status</th><th>Findings</th><th></th></tr></thead><tbody id="recentScansBody"><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

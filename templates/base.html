@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ContainerGuard{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <a class="brand" href="/dashboard"><span class="brand-mark"><i class="bi bi-shield-lock-fill"></i></span><span>ContainerGuard</span></a>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="side-nav">
+            <a href="/dashboard" class="{% if request.path == '/dashboard' %}active{% endif %}"><i class="bi bi-grid-1x2"></i><span>Dashboard</span></a>
+            <a href="/scan" class="{% if request.path == '/scan' %}active{% endif %}"><i class="bi bi-plus-square"></i><span>New Scan</span></a>
+            <a href="/findings" class="{% if request.path.startswith('/findings') or request.path.startswith('/finding/') %}active{% endif %}"><i class="bi bi-shield-exclamation"></i><span>Findings</span></a>
+            <a href="/history" class="{% if request.path == '/history' %}active{% endif %}"><i class="bi bi-clock-history"></i><span>Scan History</span></a>
+        </nav>
+        <div class="sidebar-note"><i class="bi bi-shield-check"></i><div><strong>Container Security</strong><small>Assessment workspace</small></div></div>
+    </aside>
+    <main class="main-content">
+        <header class="topbar">
+            <div><span class="topbar-label">SECURITY MANAGEMENT</span><strong>Container Security Assessment</strong></div>
+            <div class="topbar-user"><div class="system-status"></div><span class="user-greeting"><i class="bi bi-person-circle"></i> {{ session.get('user_name', 'User') }}</span><form method="POST" action="{{ url_for('auth.logout') }}"><button class="logout-button" type="submit"><i class="bi bi-box-arrow-right"></i> Logout</button></form></div>
+        </header>
+        <section class="page-content">{% block content %}{% endblock %}</section>
+        <footer class="app-footer">ContainerGuard <span>•</span> Intelligent Container Security Assessment</footer>
+    </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Scan History | ContainerGuard{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><span class="eyebrow">ASSESSMENT ACTIVITY</span><h1>Scan History</h1><p>Review, compare and export previous Docker security assessments.</p></div>
+    <a href="/scan" class="primary-button"><i class="bi bi-plus-lg"></i> New Scan</a>
+</div>
+<section class="content-panel">
+    <div class="panel-heading">
+        <div><h2>Previous Scans</h2><p>Select two scans to compare their security findings.</p></div>
+        <select id="historyFilter" class="form-select compact-select"><option value="ALL">All scan types</option><option value="docker image">Docker Image</option><option value="dockerfile">Dockerfile</option></select>
+    </div>
+    <div class="compare-toolbar">
+        <div class="compare-selects">
+            <div><label for="compareScanA">Baseline scan</label><select id="compareScanA" class="form-select"><option value="">Choose scan</option></select></div>
+            <div><label for="compareScanB">Newer scan</label><select id="compareScanB" class="form-select"><option value="">Choose scan</option></select></div>
+        </div>
+        <button id="compareButton" class="secondary-button"><i class="bi bi-arrow-left-right"></i> Compare scans</button>
+    </div>
+    <div id="compareResult" class="compare-result" style="display:none"></div>
+    <div class="table-responsive">
+        <table class="table history-table">
+            <thead><tr><th>Scan ID</th><th>Target</th><th>Scan Type</th><th>Date</th><th>Findings</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="historyTableBody"><tr><td colspan="7" class="text-center">Loading scan history…</td></tr></tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}"></script>{% endblock %}

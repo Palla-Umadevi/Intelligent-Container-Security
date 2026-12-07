@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Finding Details | ContainerGuard{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><span class="eyebrow">SECURITY INVESTIGATION</span><h1>Finding Details</h1><p>Technical details and practical remediation guidance for this finding.</p></div>
+    <a id="backToScanFindings" href="/findings" class="secondary-button"><i class="bi bi-arrow-left"></i> Back to Findings</a>
+</div>
+<div id="findingDetails" data-finding-id="{{ finding_id }}"><section class="content-panel"><p>Loading finding details…</p></section></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/findings.js') }}"></script>{% endblock %}

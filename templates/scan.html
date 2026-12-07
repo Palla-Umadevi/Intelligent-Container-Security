@@ -1,0 +1,77 @@
+
+{% extends "base.html" %}
+
+{% block title %}New Scan | ContainerGuard{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">SECURITY ASSESSMENT</span>
+        <h2>New Security Scan</h2>
+        <p>Analyze Docker images and Dockerfile configurations.</p>
+    </div>
+</div>
+
+<div class="content-panel">
+    <div class="scan-tabs">
+        <button class="scan-tab active" onclick="switchScan('image', this)">
+            <i class="bi bi-box-seam"></i> Docker Image
+        </button>
+
+        <button class="scan-tab" onclick="switchScan('dockerfile', this)">
+            <i class="bi bi-file-earmark-code"></i> Dockerfile
+        </button>
+    </div>
+
+    <div id="imageScanForm" class="scan-form">
+        <div class="form-icon">
+            <i class="bi bi-box-seam"></i>
+        </div>
+
+        <h4>Scan Docker Image</h4>
+        <p>Enter an image name to detect vulnerabilities in installed packages.</p>
+
+        <label for="imageName">Docker Image Name</label>
+        <input
+            type="text"
+            id="imageName"
+            class="form-control"
+            placeholder="Example: python:3.12-slim"
+        >
+
+        <button class="primary-button mt-3" onclick="scanImage()">
+            <i class="bi bi-shield-check"></i> Start Image Scan
+        </button>
+    </div>
+
+    <div id="dockerfileScanForm" class="scan-form" style="display:none;">
+        <div class="form-icon purple">
+            <i class="bi bi-file-earmark-code"></i>
+        </div>
+
+        <h4>Scan Dockerfile</h4>
+        <p>Upload a Dockerfile to identify insecure configurations and exposed secrets.</p>
+
+        <label for="dockerfile">Choose Dockerfile</label>
+        <input
+            type="file"
+            id="dockerfile"
+            class="form-control"
+            accept=".dockerfile,Dockerfile,text/plain"
+        >
+
+        <button class="primary-button mt-3" onclick="scanDockerfile()">
+            <i class="bi bi-search"></i> Start Dockerfile Scan
+        </button>
+    </div>
+
+    <div id="scanMessage" class="scan-message"></div>
+</div>
+
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scan.js') }}"></script>
+{% endblock %}

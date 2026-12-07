@@ -1,0 +1,11 @@
+
+Flask
+Flask-CORS
+Flask-SQLAlchemy
+pandas
+numpy
+reportlab
+python-dotenv
+pytest
+pytest-cov
+gunicorn

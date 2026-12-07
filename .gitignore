@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+instance/*.db
+uploads/*
+scan_results/*
+.pytest_cache/
+.coverage
